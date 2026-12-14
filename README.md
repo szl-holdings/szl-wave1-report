@@ -29,6 +29,10 @@ Version 0.2.1 reads the actual stdlib `self_hash`/`run` records, calibration's
 `chain_hash` records. It verifies each format with its native canonicalization;
 it never rewrites or re-signs source records to make them pass.
 
+## Scope and data boundary
+
+The package accepts JSON receipt lists, JSON objects containing a `chain` list, or JSONL chains. It verifies each supported format with its native canonicalization and never rewrites or re-signs source records. Clinical scope and clinical-data acceptance are UNKNOWN; the excerpt does not establish non-clinical status, no PHI, no patient data, or synthetic-only operation. Even four intact chains can contain synthetic measurements, and unknown input origins remain `UNVERIFIED_SOURCE_RECEIPT`.
+
 ## Doctrine
 
 - **Fail closed.** One tampered or broken chain voids the report; the reason names the harness.
@@ -37,6 +41,14 @@ it never rewrites or re-signs source records to make them pass.
 - **Order-independent.** The master hash is computed over sorted harness names — same chains, same hash, any machine.
 
 ## Usage
+
+## What this is NOT
+
+- `report_status=VALID` means chain integrity only. Coverage is reported separately, and `wave1_acceptance=NOT_EVALUATED` does not close external evidence gates.
+- The report is not proof of a particular model execution. Calibration scores are caller-input measurements, and no model authenticity or independent witness is implied.
+- The unsigned chains do not alone detect a full rehash or valid-prefix truncation; they require an independently retained terminal anchor.
+- The report is not a cross-harness ranking. Measurements such as tok/s and nDCG never appear in the same ordered list.
+- Validation gives no partial credit. One tampered or broken chain makes the report `INVALID`, and `BLOCKED` lanes are listed with their reasons rather than interpolated.
 
 ```bash
 pip install -e . pytest
